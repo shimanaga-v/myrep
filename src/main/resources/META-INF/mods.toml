@@ -1,10 +1,26 @@
-modLoader="javafml"
+﻿modLoader="javafml"
 loaderVersion="[47,)"
 license="All Rights Reserved"
 
-
 [[mods]]
-modId="${mod_id}"
-version="1.0.0"
-displayName="Your MNS Scaler Addon2"
-description='''Scales MNS mob levels by nearest player level.'''
+modId="onekey_loadout"
+version="${file.jarVersion}"
+displayName="OneKey Loadout"
+authors="yuyus"
+description='''
+Switch equipment presets with one key.
+'''
+
+[[dependencies.onekey_loadout]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.onekey_loadout]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
