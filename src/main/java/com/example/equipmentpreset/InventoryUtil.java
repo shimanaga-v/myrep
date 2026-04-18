@@ -1,4 +1,4 @@
-﻿package com.example.equipmentpreset;
+package com.example.equipmentpreset;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;

@@ -1,1 +1,8 @@
-﻿rootProject.name = 'onekey-loadout'
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.minecraftforge.net/' }
+    }
+}
+
+rootProject.name = 'onekey-loadout'

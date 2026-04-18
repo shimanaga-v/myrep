@@ -1,4 +1,4 @@
-﻿package com.example.equipmentpreset.client;
+package com.example.equipmentpreset.client;
 
 import com.example.equipmentpreset.EquipmentPresetMod;
 import com.example.equipmentpreset.network.CyclePresetPacket;

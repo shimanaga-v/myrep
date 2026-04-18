@@ -1,4 +1,4 @@
-﻿package com.example.equipmentpreset;
+package com.example.equipmentpreset;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -83,7 +83,7 @@ public final class PresetService {
     }
 
     private static ResourceLocation id(String value) {
-        return new ResourceLocation(value);
+        return ResourceLocation.parse(value);
     }
 
     private record EquipmentPreset(
@@ -96,3 +96,4 @@ public final class PresetService {
     ) {
     }
 }
+

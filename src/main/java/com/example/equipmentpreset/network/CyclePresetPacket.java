@@ -1,4 +1,4 @@
-﻿package com.example.equipmentpreset.network;
+package com.example.equipmentpreset.network;
 
 import com.example.equipmentpreset.PresetService;
 import net.minecraft.network.FriendlyByteBuf;

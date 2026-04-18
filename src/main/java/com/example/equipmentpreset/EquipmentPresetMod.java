@@ -1,4 +1,4 @@
-﻿package com.example.equipmentpreset;
+package com.example.equipmentpreset;
 
 import com.example.equipmentpreset.network.CyclePresetPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -13,9 +13,10 @@ import net.minecraftforge.network.simple.SimpleChannel;
 public class EquipmentPresetMod {
     public static final String MOD_ID = "onekey_loadout";
     private static final String PROTOCOL_VERSION = "1";
+    private static int packetId = 0;
 
     public static final SimpleChannel NETWORK = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(MOD_ID, "network"),
+            ResourceLocation.fromNamespaceAndPath(MOD_ID, "network"),
             () -> PROTOCOL_VERSION,
             PROTOCOL_VERSION::equals,
             PROTOCOL_VERSION::equals
@@ -27,12 +28,10 @@ public class EquipmentPresetMod {
     }
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> NETWORK.registerMessage(
-                0,
-                CyclePresetPacket.class,
-                CyclePresetPacket::encode,
-                CyclePresetPacket::decode,
-                CyclePresetPacket::handle
-        ));
+        event.enqueueWork(() -> NETWORK.messageBuilder(CyclePresetPacket.class, packetId++)
+                .encoder(CyclePresetPacket::encode)
+                .decoder(CyclePresetPacket::decode)
+                .consumerMainThread(CyclePresetPacket::handle)
+                .add());
     }
 }
