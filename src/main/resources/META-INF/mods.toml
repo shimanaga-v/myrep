@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+
+[[mods]]
+modId="${mod_id}"
+version="1.0.0"
+displayName="Your MNS Scaler Addon2"
+description='''Scales MNS mob levels by nearest player level.'''
